@@ -7124,6 +7124,159 @@ internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__C
         return handler
     }
 }
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0xf406c30c, Data2: 0x1745, Data3: 0x5ada, Data4: ( 0xa5,0x0f,0x11,0x23,0x7a,0x9d,0x21,0xc3 ))// f406c30c-1745-5ada-a50f-11237a9d21c3
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: Win2D.CanvasPrintDocument? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPrintDocumentBridge.from(abi: ComPtr($1))
+            let args: Win2D.CanvasPreviewEventArgs? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPreviewEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsWrapper = InterfaceWrapperBase<Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsBridge>
+public class TypedEventHandlerCanvasPrintDocument_CanvasPreviewEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgs }
+
+    open func Invoke(_ sender: Win2D.CanvasPrintDocument?, _ args: Win2D.CanvasPreviewEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<Win2D.CanvasPrintDocument?, Win2D.CanvasPreviewEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPreviewEventArgs
+    internal typealias SwiftABI = Win2D.TypedEventHandlerCanvasPrintDocument_CanvasPreviewEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0xe1b1643e, Data2: 0x7f53, Data3: 0x57d8, Data4: ( 0x8b,0xd1,0x90,0xff,0x03,0x9d,0x73,0xca ))// e1b1643e-7f53-57d8-8bd1-90ff039d73ca
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: Win2D.CanvasPrintDocument? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPrintDocumentBridge.from(abi: ComPtr($1))
+            let args: Win2D.CanvasPrintEventArgs? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPrintEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsWrapper = InterfaceWrapperBase<Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsBridge>
+public class TypedEventHandlerCanvasPrintDocument_CanvasPrintEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgs }
+
+    open func Invoke(_ sender: Win2D.CanvasPrintDocument?, _ args: Win2D.CanvasPrintEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<Win2D.CanvasPrintDocument?, Win2D.CanvasPrintEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintEventArgs
+    internal typealias SwiftABI = Win2D.TypedEventHandlerCanvasPrintDocument_CanvasPrintEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0x87076d4b, Data2: 0x95f2, Data3: 0x5eb5, Data4: ( 0x94,0xb8,0xf3,0xa8,0xfe,0xb8,0xd3,0x35 ))// 87076d4b-95f2-5eb5-94b8-f3a8feb8d335
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: Win2D.CanvasPrintDocument? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPrintDocumentBridge.from(abi: ComPtr($1))
+            let args: Win2D.CanvasPrintTaskOptionsChangedEventArgs? = __IMPL_Microsoft_Graphics_Canvas_Printing.CanvasPrintTaskOptionsChangedEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsWrapper = InterfaceWrapperBase<Win2D.__x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsBridge>
+public class TypedEventHandlerCanvasPrintDocument_CanvasPrintTaskOptionsChangedEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgs }
+
+    open func Invoke(_ sender: Win2D.CanvasPrintDocument?, _ args: Win2D.CanvasPrintTaskOptionsChangedEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<Win2D.CanvasPrintDocument?, Win2D.CanvasPrintTaskOptionsChangedEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintDocument___x_ABI_CMicrosoft__CGraphics__CCanvas__CPrinting__CCanvasPrintTaskOptionsChangedEventArgs
+    internal typealias SwiftABI = Win2D.TypedEventHandlerCanvasPrintDocument_CanvasPrintTaskOptionsChangedEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
 private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CMicrosoft__CGraphics__CCanvas__CUI__CXaml__CCanvasAnimatedControl___x_ABI_CMicrosoft__CGraphics__CCanvas__CUI__CCanvasCreateResourcesEventArgs: WindowsFoundation.IID {
     .init(Data1: 0xa29acd34, Data2: 0x5ab2, Data3: 0x50ff, Data4: ( 0xb0,0x2d,0xe6,0x73,0x71,0x95,0xde,0x24 ))// a29acd34-5ab2-50ff-b02d-e6737195de24
 }

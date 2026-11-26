@@ -4955,6 +4955,93 @@ fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CImaging_
     public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
 }
 
+private var IID___x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange: WindowsFoundation.IID {
+    .init(Data1: 0xed6ddf38, Data2: 0x34cf, Data3: 0x5a2f, Data4: ( 0xb9,0xac,0x41,0x3d,0xff,0xce,0x7f,0x81 ))// ed6ddf38-34cf-5a2f-b9ac-413dffce7f81
+}
+
+internal var __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable: __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVtbl = .init(
+    QueryInterface: { __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.addRef($0) },
+    Release: { __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.release($0) },
+    GetIids: {
+        let size = MemoryLayout<WindowsFoundation.IID>.size
+        let iids = CoTaskMemAlloc(UInt64(size) * 3).assumingMemoryBound(to: WindowsFoundation.IID.self)
+        iids[0] = IUnknown.IID
+        iids[1] = IInspectable.IID
+        iids[2] = UWP.__x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        $1!.pointee = 3
+        $2!.pointee = iids
+        return S_OK
+    },
+
+    GetRuntimeClassName: {
+        _ = $0
+        let hstring = try! HString("Windows.Foundation.Collections.IIterable`1<Windows.Graphics.Printing.PrintPageRange>").detach()
+        $1!.pointee = hstring
+        return S_OK
+    },
+
+    GetTrustLevel: {
+        _ = $0
+        $1!.pointee = TrustLevel(rawValue: 0)
+        return S_OK
+    },
+
+    First: {
+        guard let __unwrapped__instance = __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.first()
+        let resultWrapper = UWP.__x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper(result)
+        resultWrapper?.copyTo($1)
+        return S_OK
+    }
+)
+typealias __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge>
+public class IIterablePrintPageRange: WindowsFoundation.IInspectable {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange }
+
+    open func First() throws -> WindowsFoundation.AnyIIterator<UWP.PrintPageRange?>? {
+        let (result) = try ComPtrs.initialize { resultAbi in
+            _ = try perform(as: __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.First(pThis, &resultAbi))
+            }
+        }
+        return UWP.__x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.unwrapFrom(abi: result)
+    }
+
+}
+
+internal enum __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge : AbiInterfaceBridge {
+    internal typealias CABI = __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange
+    internal typealias SwiftABI = IIterablePrintPageRange
+    internal typealias SwiftProjection = WindowsFoundation.AnyIIterable<UWP.PrintPageRange?>
+    internal static func from(abi: ComPtr<CABI>?) -> SwiftProjection? {
+        guard let abi = abi else { return nil }
+        return __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl(abi)
+    }
+
+    internal static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &__x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable) { $0 }
+        return .init(lpVtbl: vtblPtr)
+    }
+}
+
+fileprivate class __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl : IIterable, AbiInterfaceImpl {
+    typealias T = UWP.PrintPageRange?
+    typealias Bridge = __x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge
+    let _default: Bridge.SwiftABI
+    init(_ fromAbi: ComPtr<Bridge.CABI>) {
+        _default = Bridge.SwiftABI(fromAbi)
+    }
+
+    // MARK: WinRT
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first)
+    fileprivate func first() -> WindowsFoundation.AnyIIterator<UWP.PrintPageRange?>? {
+        try! _default.First()
+    }
+
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+}
+
 private var IID___x_ABI_C__FIIterable_1___x_ABI_CWindows__CStorage__CIStorageItem: WindowsFoundation.IID {
     .init(Data1: 0xbb8b8418, Data2: 0x65d1, Data3: 0x544b, Data4: ( 0xb0,0x83,0x6d,0x17,0x2f,0x56,0x8c,0x73 ))// bb8b8418-65d1-544b-b083-6d172f568c73
 }
@@ -9885,6 +9972,157 @@ fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CImaging_
 
     /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current)
     fileprivate var current : UWP.BitmapCodecInformation? {
+        get { try! _default.get_Current() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent)
+    fileprivate var hasCurrent : Bool {
+        get { try! _default.get_HasCurrent() }
+    }
+
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+}
+
+private var IID___x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange: WindowsFoundation.IID {
+    .init(Data1: 0x38f75665, Data2: 0xfb40, Data3: 0x53e2, Data4: ( 0xa9,0x16,0x15,0xba,0x75,0x4a,0x6a,0x9e ))// 38f75665-fb40-53e2-a916-15ba754a6a9e
+}
+
+internal var __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable: __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVtbl = .init(
+    QueryInterface: { __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.addRef($0) },
+    Release: { __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.release($0) },
+    GetIids: {
+        let size = MemoryLayout<WindowsFoundation.IID>.size
+        let iids = CoTaskMemAlloc(UInt64(size) * 3).assumingMemoryBound(to: WindowsFoundation.IID.self)
+        iids[0] = IUnknown.IID
+        iids[1] = IInspectable.IID
+        iids[2] = UWP.__x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        $1!.pointee = 3
+        $2!.pointee = iids
+        return S_OK
+    },
+
+    GetRuntimeClassName: {
+        _ = $0
+        let hstring = try! HString("Windows.Foundation.Collections.IIterator`1<Windows.Graphics.Printing.PrintPageRange>").detach()
+        $1!.pointee = hstring
+        return S_OK
+    },
+
+    GetTrustLevel: {
+        _ = $0
+        $1!.pointee = TrustLevel(rawValue: 0)
+        return S_OK
+    },
+
+    get_Current: {
+        guard let __unwrapped__instance = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.current
+        result?.copyTo($1)
+        return S_OK
+    },
+
+    get_HasCurrent: {
+        guard let __unwrapped__instance = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.hasCurrent
+        $1?.initialize(to: .init(from: result))
+        return S_OK
+    },
+
+    MoveNext: {
+        guard let __unwrapped__instance = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.moveNext()
+        $1?.initialize(to: .init(from: result))
+        return S_OK
+    },
+
+    GetMany: {
+        guard let __unwrapped__instance = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        var items: [UWP.PrintPageRange?] = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: (count: $1, start: $2))
+        let result = __unwrapped__instance.getMany(&items)
+        items.fill(abi: $2, abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self)
+        $3?.initialize(to: result)
+        return S_OK
+    }
+)
+typealias __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge>
+public class IIteratorPrintPageRange: WindowsFoundation.IInspectable {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange }
+
+    open func get_Current() throws -> UWP.PrintPageRange? {
+        let (result) = try ComPtrs.initialize { resultAbi in
+            _ = try perform(as: __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Current(pThis, &resultAbi))
+            }
+        }
+        return __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: result)
+    }
+
+    open func get_HasCurrent() throws -> Bool {
+        var result: boolean = 0
+        _ = try perform(as: __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.get_HasCurrent(pThis, &result))
+        }
+        return .init(from: result)
+    }
+
+    open func MoveNext() throws -> Bool {
+        var result: boolean = 0
+        _ = try perform(as: __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.MoveNext(pThis, &result))
+        }
+        return .init(from: result)
+    }
+
+    open func GetMany(_ items: inout [UWP.PrintPageRange?]) throws -> UInt32 {
+        var result: UINT32 = 0
+        try items.toABI(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self) { _items in
+            _ = try perform(as: __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetMany(pThis, _items.count, _items.start, &result))
+            }
+        items = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: _items)
+        }
+        return result
+    }
+
+}
+
+internal enum __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge : AbiInterfaceBridge {
+    internal typealias CABI = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange
+    internal typealias SwiftABI = IIteratorPrintPageRange
+    internal typealias SwiftProjection = WindowsFoundation.AnyIIterator<UWP.PrintPageRange?>
+    internal static func from(abi: ComPtr<CABI>?) -> SwiftProjection? {
+        guard let abi = abi else { return nil }
+        return __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl(abi)
+    }
+
+    internal static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &__x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable) { $0 }
+        return .init(lpVtbl: vtblPtr)
+    }
+}
+
+fileprivate class __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl : IIterator, AbiInterfaceImpl {
+    typealias T = UWP.PrintPageRange?
+    typealias Bridge = __x_ABI_C__FIIterator_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge
+    let _default: Bridge.SwiftABI
+    init(_ fromAbi: ComPtr<Bridge.CABI>) {
+        _default = Bridge.SwiftABI(fromAbi)
+    }
+
+    // MARK: WinRT
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext)
+    fileprivate func moveNext() -> Bool {
+        try! _default.MoveNext()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.getmany)
+    fileprivate func getMany(_ items: inout [UWP.PrintPageRange?]) -> UInt32 {
+        try! _default.GetMany(&items)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current)
+    fileprivate var current : UWP.PrintPageRange? {
         get { try! _default.get_Current() }
     }
 
@@ -19377,6 +19615,190 @@ fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CImagin
     public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
 }
 
+private var IID___x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange: WindowsFoundation.IID {
+    .init(Data1: 0x0063b11e, Data2: 0x2098, Data3: 0x5eff, Data4: ( 0x96,0x52,0x08,0xa3,0x51,0x6c,0x99,0xa6 ))// 0063b11e-2098-5eff-9652-08a3516c99a6
+}
+
+internal var __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable: __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVtbl = .init(
+    QueryInterface: { __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.addRef($0) },
+    Release: { __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.release($0) },
+    GetIids: {
+        let size = MemoryLayout<WindowsFoundation.IID>.size
+        let iids = CoTaskMemAlloc(UInt64(size) * 4).assumingMemoryBound(to: WindowsFoundation.IID.self)
+        iids[0] = IUnknown.IID
+        iids[1] = IInspectable.IID
+        iids[2] = UWP.__x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        iids[3] = UWP.__x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        $1!.pointee = 4
+        $2!.pointee = iids
+        return S_OK
+    },
+
+    GetRuntimeClassName: {
+        _ = $0
+        let hstring = try! HString("Windows.Foundation.Collections.IVectorView`1<Windows.Graphics.Printing.PrintPageRange>").detach()
+        $1!.pointee = hstring
+        return S_OK
+    },
+
+    GetTrustLevel: {
+        _ = $0
+        $1!.pointee = TrustLevel(rawValue: 0)
+        return S_OK
+    },
+
+    GetAt: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let index: UInt32 = $1
+        let result = __unwrapped__instance.getAt(index)
+        result?.copyTo($2)
+        return S_OK
+    },
+
+    get_Size: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.size
+        $1?.initialize(to: result)
+        return S_OK
+    },
+
+    IndexOf: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let value: UWP.PrintPageRange? = __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: ComPtr($1))
+        var index: UInt32 = 0
+        let result = __unwrapped__instance.indexOf(value, &index)
+        $2?.initialize(to: index)
+        $3?.initialize(to: .init(from: result))
+        return S_OK
+    },
+
+    GetMany: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let startIndex: UInt32 = $1
+        var items: [UWP.PrintPageRange?] = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: (count: $2, start: $3))
+        let result = __unwrapped__instance.getMany(startIndex, &items)
+        items.fill(abi: $3, abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self)
+        $4?.initialize(to: result)
+        return S_OK
+    }
+)
+typealias __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge>
+public class IVectorViewPrintPageRange: WindowsFoundation.IInspectable {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange }
+
+    open func GetAt(_ index: UInt32) throws -> UWP.PrintPageRange? {
+        let (result) = try ComPtrs.initialize { resultAbi in
+            _ = try perform(as: __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetAt(pThis, index, &resultAbi))
+            }
+        }
+        return __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: result)
+    }
+
+    open func get_Size() throws -> UInt32 {
+        var result: UINT32 = 0
+        _ = try perform(as: __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.get_Size(pThis, &result))
+        }
+        return result
+    }
+
+    open func IndexOf(_ value: UWP.PrintPageRange?, _ index: inout UInt32) throws -> Bool {
+        var result: boolean = 0
+        _ = try perform(as: __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.IndexOf(pThis, RawPointer(value), &index, &result))
+        }
+        return .init(from: result)
+    }
+
+    open func GetMany(_ startIndex: UInt32, _ items: inout [UWP.PrintPageRange?]) throws -> UInt32 {
+        var result: UINT32 = 0
+        try items.toABI(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self) { _items in
+            _ = try perform(as: __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetMany(pThis, startIndex, _items.count, _items.start, &result))
+            }
+        items = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: _items)
+        }
+        return result
+    }
+
+}
+
+internal enum __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge : AbiInterfaceBridge {
+    internal typealias CABI = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange
+    internal typealias SwiftABI = IVectorViewPrintPageRange
+    internal typealias SwiftProjection = WindowsFoundation.AnyIVectorView<UWP.PrintPageRange?>
+    internal static func from(abi: ComPtr<CABI>?) -> SwiftProjection? {
+        guard let abi = abi else { return nil }
+        return __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl(abi)
+    }
+
+    internal static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &__x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable) { $0 }
+        return .init(lpVtbl: vtblPtr)
+    }
+}
+
+fileprivate class __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl : IVectorView, AbiInterfaceImpl {
+    typealias T = UWP.PrintPageRange?
+    typealias Bridge = __x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge
+    let _default: Bridge.SwiftABI
+    init(_ fromAbi: ComPtr<Bridge.CABI>) {
+        _default = Bridge.SwiftABI(fromAbi)
+    }
+
+    // MARK: Collection
+    typealias Element = T
+    var startIndex: Int { 0 }
+    var endIndex: Int { Int(size) }
+    func index(after i: Int) -> Int {
+        i+1
+    }
+
+    func index(of: Element) -> Int? {
+        var index: UInt32 = 0
+        let result = indexOf(of, &index)
+        guard result else { return nil }
+        return Int(index)
+    }
+    var count: Int { Int(size) }
+
+    subscript(position: Int) -> Element {
+        get {
+            getAt(UInt32(position))
+        }
+    }
+    // MARK: WinRT
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat)
+    fileprivate func getAt(_ index: UInt32) -> UWP.PrintPageRange? {
+        try! _default.GetAt(index)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof)
+    fileprivate func indexOf(_ value: UWP.PrintPageRange?, _ index: inout UInt32) -> Bool {
+        try! _default.IndexOf(value, &index)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany)
+    fileprivate func getMany(_ startIndex: UInt32, _ items: inout [UWP.PrintPageRange?]) -> UInt32 {
+        try! _default.GetMany(startIndex, &items)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size)
+    fileprivate var size : UInt32 {
+        get { try! _default.get_Size() }
+    }
+
+    private lazy var _IIterable: IIterablePrintPageRange! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.first)
+    fileprivate func first() -> WindowsFoundation.AnyIIterator<UWP.PrintPageRange?>? {
+        try! _IIterable.First()
+    }
+
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+}
+
 private var IID___x_ABI_C__FIVectorView_1___x_ABI_CWindows__CStorage__CIStorageItem: WindowsFoundation.IID {
     .init(Data1: 0x85575a41, Data2: 0x06cb, Data3: 0x58d0, Data4: ( 0xb9,0x8a,0x7c,0x8f,0x06,0xe6,0xe9,0xd7 ))// 85575a41-06cb-58d0-b98a-7c8f06e6e9d7
 }
@@ -22776,6 +23198,349 @@ fileprivate class __x_ABI_C__FIVector_1___x_ABI_CWindows__CApplicationModel__CPa
     private lazy var _IIterable: IIterablePackageContentGroup! = getInterfaceForCaching()
     /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.first)
     fileprivate func first() -> WindowsFoundation.AnyIIterator<UWP.PackageContentGroup?>? {
+        try! _IIterable.First()
+    }
+
+    public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? { nil }
+}
+
+private var IID___x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange: WindowsFoundation.IID {
+    .init(Data1: 0x1d314a18, Data2: 0x2a16, Data3: 0x542f, Data4: ( 0xa9,0x86,0x1b,0x78,0x41,0xb8,0x78,0xaa ))// 1d314a18-2a16-542f-a986-1b7841b878aa
+}
+
+internal var __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVtbl = .init(
+    QueryInterface: { __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.addRef($0) },
+    Release: { __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.release($0) },
+    GetIids: {
+        let size = MemoryLayout<WindowsFoundation.IID>.size
+        let iids = CoTaskMemAlloc(UInt64(size) * 4).assumingMemoryBound(to: WindowsFoundation.IID.self)
+        iids[0] = IUnknown.IID
+        iids[1] = IInspectable.IID
+        iids[2] = UWP.__x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        iids[3] = UWP.__x_ABI_C__FIIterable_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.IID
+        $1!.pointee = 4
+        $2!.pointee = iids
+        return S_OK
+    },
+
+    GetRuntimeClassName: {
+        _ = $0
+        let hstring = try! HString("Windows.Foundation.Collections.IVector`1<Windows.Graphics.Printing.PrintPageRange>").detach()
+        $1!.pointee = hstring
+        return S_OK
+    },
+
+    GetTrustLevel: {
+        _ = $0
+        $1!.pointee = TrustLevel(rawValue: 0)
+        return S_OK
+    },
+
+    GetAt: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let index: UInt32 = $1
+        let result = __unwrapped__instance.getAt(index)
+        result?.copyTo($2)
+        return S_OK
+    },
+
+    get_Size: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.size
+        $1?.initialize(to: result)
+        return S_OK
+    },
+
+    GetView: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let result = __unwrapped__instance.getView()
+        let resultWrapper = UWP.__x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper(result)
+        resultWrapper?.copyTo($1)
+        return S_OK
+    },
+
+    IndexOf: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let value: UWP.PrintPageRange? = __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: ComPtr($1))
+        var index: UInt32 = 0
+        let result = __unwrapped__instance.indexOf(value, &index)
+        $2?.initialize(to: index)
+        $3?.initialize(to: .init(from: result))
+        return S_OK
+    },
+
+    SetAt: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let index: UInt32 = $1
+        let value: UWP.PrintPageRange? = __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: ComPtr($2))
+        __unwrapped__instance.setAt(index, value)
+        return S_OK
+    },
+
+    InsertAt: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let index: UInt32 = $1
+        let value: UWP.PrintPageRange? = __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: ComPtr($2))
+        __unwrapped__instance.insertAt(index, value)
+        return S_OK
+    },
+
+    RemoveAt: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let index: UInt32 = $1
+        __unwrapped__instance.removeAt(index)
+        return S_OK
+    },
+
+    Append: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let value: UWP.PrintPageRange? = __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: ComPtr($1))
+        __unwrapped__instance.append(value)
+        return S_OK
+    },
+
+    RemoveAtEnd: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        __unwrapped__instance.removeAtEnd()
+        return S_OK
+    },
+
+    Clear: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        __unwrapped__instance.clear()
+        return S_OK
+    },
+
+    GetMany: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let startIndex: UInt32 = $1
+        var items: [UWP.PrintPageRange?] = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: (count: $2, start: $3))
+        let result = __unwrapped__instance.getMany(startIndex, &items)
+        items.fill(abi: $3, abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self)
+        $4?.initialize(to: result)
+        return S_OK
+    },
+
+    ReplaceAll: {
+        guard let __unwrapped__instance = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+        let items: [UWP.PrintPageRange?] = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: (count: $1, start: $2))
+        __unwrapped__instance.replaceAll(items)
+        return S_OK
+    }
+)
+typealias __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge>
+public class IVectorPrintPageRange: WindowsFoundation.IInspectable {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange }
+
+    open func GetAt(_ index: UInt32) throws -> UWP.PrintPageRange? {
+        let (result) = try ComPtrs.initialize { resultAbi in
+            _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetAt(pThis, index, &resultAbi))
+            }
+        }
+        return __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.from(abi: result)
+    }
+
+    open func get_Size() throws -> UInt32 {
+        var result: UINT32 = 0
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.get_Size(pThis, &result))
+        }
+        return result
+    }
+
+    open func GetView() throws -> WindowsFoundation.AnyIVectorView<UWP.PrintPageRange?>? {
+        let (result) = try ComPtrs.initialize { resultAbi in
+            _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetView(pThis, &resultAbi))
+            }
+        }
+        return UWP.__x_ABI_C__FIVectorView_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeWrapper.unwrapFrom(abi: result)
+    }
+
+    open func IndexOf(_ value: UWP.PrintPageRange?, _ index: inout UInt32) throws -> Bool {
+        var result: boolean = 0
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.IndexOf(pThis, RawPointer(value), &index, &result))
+        }
+        return .init(from: result)
+    }
+
+    open func SetAt(_ index: UInt32, _ value: UWP.PrintPageRange?) throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.SetAt(pThis, index, RawPointer(value)))
+        }
+    }
+
+    open func InsertAt(_ index: UInt32, _ value: UWP.PrintPageRange?) throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.InsertAt(pThis, index, RawPointer(value)))
+        }
+    }
+
+    open func RemoveAt(_ index: UInt32) throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.RemoveAt(pThis, index))
+        }
+    }
+
+    open func Append(_ value: UWP.PrintPageRange?) throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Append(pThis, RawPointer(value)))
+        }
+    }
+
+    open func RemoveAtEnd() throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.RemoveAtEnd(pThis))
+        }
+    }
+
+    open func Clear() throws {
+        _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Clear(pThis))
+        }
+    }
+
+    open func GetMany(_ startIndex: UInt32, _ items: inout [UWP.PrintPageRange?]) throws -> UInt32 {
+        var result: UINT32 = 0
+        try items.toABI(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self) { _items in
+            _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.GetMany(pThis, startIndex, _items.count, _items.start, &result))
+            }
+        items = .from(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self, abi: _items)
+        }
+        return result
+    }
+
+    open func ReplaceAll(_ items: [UWP.PrintPageRange?]) throws {
+        try items.toABI(abiBridge: __IMPL_Windows_Graphics_Printing.PrintPageRangeBridge.self) { _items in
+            _ = try perform(as: __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.ReplaceAll(pThis, _items.count, _items.start))
+            }
+        }
+    }
+
+}
+
+internal enum __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge : AbiInterfaceBridge {
+    internal typealias CABI = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRange
+    internal typealias SwiftABI = IVectorPrintPageRange
+    internal typealias SwiftProjection = WindowsFoundation.AnyIVector<UWP.PrintPageRange?>
+    internal static func from(abi: ComPtr<CABI>?) -> SwiftProjection? {
+        guard let abi = abi else { return nil }
+        return __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl(abi)
+    }
+
+    internal static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &__x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeVTable) { $0 }
+        return .init(lpVtbl: vtblPtr)
+    }
+}
+
+fileprivate class __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeImpl : IVector, AbiInterfaceImpl {
+    typealias T = UWP.PrintPageRange?
+    typealias Bridge = __x_ABI_C__FIVector_1___x_ABI_CWindows__CGraphics__CPrinting__CPrintPageRangeBridge
+    let _default: Bridge.SwiftABI
+    init(_ fromAbi: ComPtr<Bridge.CABI>) {
+        _default = Bridge.SwiftABI(fromAbi)
+    }
+
+    // MARK: Collection
+    typealias Element = T
+    var startIndex: Int { 0 }
+    var endIndex: Int { Int(size) }
+    func index(after i: Int) -> Int {
+        i+1
+    }
+
+    func index(of: Element) -> Int? {
+        var index: UInt32 = 0
+        let result = indexOf(of, &index)
+        guard result else { return nil }
+        return Int(index)
+    }
+    var count: Int { Int(size) }
+
+
+    subscript(position: Int) -> Element {
+        get {
+            getAt(UInt32(position))
+        }
+        set(newValue) {
+            setAt(UInt32(position), newValue)
+        }
+    }
+
+    func removeLast() {
+        removeAtEnd()
+    }
+
+    // MARK: WinRT
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat)
+    fileprivate func getAt(_ index: UInt32) -> UWP.PrintPageRange? {
+        try! _default.GetAt(index)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview)
+    fileprivate func getView() -> WindowsFoundation.AnyIVectorView<UWP.PrintPageRange?>? {
+        try! _default.GetView()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.indexof)
+    fileprivate func indexOf(_ value: UWP.PrintPageRange?, _ index: inout UInt32) -> Bool {
+        try! _default.IndexOf(value, &index)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat)
+    fileprivate func setAt(_ index: UInt32, _ value: UWP.PrintPageRange?) {
+        try! _default.SetAt(index, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.insertat)
+    fileprivate func insertAt(_ index: UInt32, _ value: UWP.PrintPageRange?) {
+        try! _default.InsertAt(index, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat)
+    fileprivate func removeAt(_ index: UInt32) {
+        try! _default.RemoveAt(index)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.append)
+    fileprivate func append(_ value: UWP.PrintPageRange?) {
+        try! _default.Append(value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend)
+    fileprivate func removeAtEnd() {
+        try! _default.RemoveAtEnd()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear)
+    fileprivate func clear() {
+        try! _default.Clear()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getmany)
+    fileprivate func getMany(_ startIndex: UInt32, _ items: inout [UWP.PrintPageRange?]) -> UInt32 {
+        try! _default.GetMany(startIndex, &items)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall)
+    fileprivate func replaceAll(_ items: [UWP.PrintPageRange?]) {
+        try! _default.ReplaceAll(items)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size)
+    fileprivate var size : UInt32 {
+        get { try! _default.get_Size() }
+    }
+
+    private lazy var _IIterable: IIterablePrintPageRange! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.first)
+    fileprivate func first() -> WindowsFoundation.AnyIIterator<UWP.PrintPageRange?>? {
         try! _IIterable.First()
     }
 
@@ -34111,6 +34876,212 @@ internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CDevices__CInp
     internal typealias Handler = WindowsFoundation.TypedEventHandler<UWP.MouseDevice?, UWP.MouseEventArgs?>
     internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CDevices__CInput__CMouseDevice___x_ABI_CWindows__CDevices__CInput__CMouseEventArgs
     internal typealias SwiftABI = UWP.TypedEventHandlerMouseDevice_MouseEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0x8a8cb877, Data2: 0x70c5, Data3: 0x54ce, Data4: ( 0x8b,0x42,0xd7,0x90,0xe2,0x91,0x48,0x59 ))// 8a8cb877-70c5-54ce-8b42-d790e2914859
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: UWP.PrintManager? = __IMPL_Windows_Graphics_Printing.PrintManagerBridge.from(abi: ComPtr($1))
+            let args: UWP.PrintTaskRequestedEventArgs? = __IMPL_Windows_Graphics_Printing.PrintTaskRequestedEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsBridge>
+public class TypedEventHandlerPrintManager_PrintTaskRequestedEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgs }
+
+    open func Invoke(_ sender: UWP.PrintManager?, _ args: UWP.PrintTaskRequestedEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<UWP.PrintManager?, UWP.PrintTaskRequestedEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintManager___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskRequestedEventArgs
+    internal typealias SwiftABI = UWP.TypedEventHandlerPrintManager_PrintTaskRequestedEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectable: WindowsFoundation.IID {
+    .init(Data1: 0x4cc141d4, Data2: 0xc0d9, Data3: 0x5220, Data4: ( 0xb1,0xce,0x80,0xff,0xf3,0xbd,0x2d,0x44 ))// 4cc141d4-c0d9-5220-b1ce-80fff3bd2d44
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectable {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: UWP.PrintTask? = __IMPL_Windows_Graphics_Printing.PrintTaskBridge.from(abi: ComPtr($1))
+            let args: Any? = __ABI_.AnyWrapper.unwrapFrom(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableBridge>
+public class TypedEventHandlerPrintTask_Any: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectable }
+
+    open func Invoke(_ sender: UWP.PrintTask?, _ args: Any?) throws {
+        let argsWrapper = __ABI_.AnyWrapper(args)
+        let _args = try! argsWrapper?.toABI { $0 }
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectable.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), _args))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectableBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<UWP.PrintTask?, Any?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask_IInspectable
+    internal typealias SwiftABI = UWP.TypedEventHandlerPrintTask_Any
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0xb0b02549, Data2: 0xb9ad, Data3: 0x5226, Data4: ( 0x89,0x8a,0x7b,0x56,0x3b,0x46,0x64,0x0c ))// b0b02549-b9ad-5226-898a-7b563b46640c
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: UWP.PrintTask? = __IMPL_Windows_Graphics_Printing.PrintTaskBridge.from(abi: ComPtr($1))
+            let args: UWP.PrintTaskCompletedEventArgs? = __IMPL_Windows_Graphics_Printing.PrintTaskCompletedEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsBridge>
+public class TypedEventHandlerPrintTask_PrintTaskCompletedEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgs }
+
+    open func Invoke(_ sender: UWP.PrintTask?, _ args: UWP.PrintTaskCompletedEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<UWP.PrintTask?, UWP.PrintTaskCompletedEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskCompletedEventArgs
+    internal typealias SwiftABI = UWP.TypedEventHandlerPrintTask_PrintTaskCompletedEventArgs
+
+    internal static func from(abi: ComPtr<CABI>?) -> Handler? {
+        guard let abi = abi else { return nil }
+        let _default = SwiftABI(abi)
+        let handler: Handler = { (sender, args) in
+            try _default.Invoke(sender, args)
+        }
+        return handler
+    }
+}
+private var IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgs: WindowsFoundation.IID {
+    .init(Data1: 0xc08d0524, Data2: 0x5899, Data3: 0x536c, Data4: ( 0x8f,0x46,0x55,0xfd,0xaa,0x4c,0xf7,0x8b ))// c08d0524-5899-536c-8f46-55fdaa4cf78b
+}
+
+internal extension WinRTDelegateBridge where CABI == __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgs {
+    static func makeAbi() -> CABI {
+        let vtblPtr = withUnsafeMutablePointer(to: &UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsVTable) { $0 }
+        return .init(lpVtbl:vtblPtr)
+    }
+}
+
+internal var __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsVTable: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsVtbl = .init(
+    QueryInterface: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsWrapper.queryInterface($0, $1, $2) },
+    AddRef: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsWrapper.addRef($0) },
+    Release: { __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsWrapper.release($0) },
+    Invoke: {
+        do {
+            guard let __unwrapped__instance = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsWrapper.tryUnwrapFrom(raw: $0) else { return E_INVALIDARG }
+            let sender: UWP.PrintTask? = __IMPL_Windows_Graphics_Printing.PrintTaskBridge.from(abi: ComPtr($1))
+            let args: UWP.PrintTaskProgressingEventArgs? = __IMPL_Windows_Graphics_Printing.PrintTaskProgressingEventArgsBridge.from(abi: ComPtr($2))
+            try __unwrapped__instance(sender, args)
+            return S_OK
+        } catch { return failWith(error: error) }
+    }
+)
+typealias __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsWrapper = InterfaceWrapperBase<UWP.__x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsBridge>
+public class TypedEventHandlerPrintTask_PrintTaskProgressingEventArgs: WindowsFoundation.IUnknown {
+    override public class var IID: WindowsFoundation.IID { IID___x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgs }
+
+    open func Invoke(_ sender: UWP.PrintTask?, _ args: UWP.PrintTaskProgressingEventArgs?) throws {
+        _ = try perform(as: __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgs.self) { pThis in
+            try CHECKED(pThis.pointee.lpVtbl.pointee.Invoke(pThis, RawPointer(sender), RawPointer(args)))
+        }
+    }
+
+}
+
+internal class __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgsBridge : WinRTDelegateBridge {
+    internal typealias Handler = WindowsFoundation.TypedEventHandler<UWP.PrintTask?, UWP.PrintTaskProgressingEventArgs?>
+    internal typealias CABI = __x_ABI_C__FITypedEventHandler_2___x_ABI_CWindows__CGraphics__CPrinting__CPrintTask___x_ABI_CWindows__CGraphics__CPrinting__CPrintTaskProgressingEventArgs
+    internal typealias SwiftABI = UWP.TypedEventHandlerPrintTask_PrintTaskProgressingEventArgs
 
     internal static func from(abi: ComPtr<CABI>?) -> Handler? {
         guard let abi = abi else { return nil }

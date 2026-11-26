@@ -5,6 +5,7 @@
 -include Microsoft.Graphics.Canvas.CanvasDevice
 -include Microsoft.Graphics.Canvas.Effects
 -include Microsoft.Graphics.Canvas.Geometry
+-include Microsoft.Graphics.Canvas.Printing
 -include Microsoft.Graphics.Canvas.Text
 -include Microsoft.Graphics.Canvas.UI
 -include Microsoft.Graphics.Canvas.UI.Composition

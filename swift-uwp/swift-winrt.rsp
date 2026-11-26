@@ -14,6 +14,7 @@
 -include Windows.Graphics.DirectX.Direct3D11
 -include Windows.Graphics.Effects
 -include Windows.Graphics.Imaging
+-include Windows.Graphics.Printing
 -include Windows.Media.Casting.CastingSource
 -include Windows.Storage.ApplicationData
 -include Windows.Storage.Streams

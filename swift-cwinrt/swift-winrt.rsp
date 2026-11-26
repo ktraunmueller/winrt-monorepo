@@ -5,6 +5,7 @@
 -include Microsoft.Graphics.Canvas.CanvasDevice
 -include Microsoft.Graphics.Canvas.Effects
 -include Microsoft.Graphics.Canvas.Geometry
+-include Microsoft.Graphics.Canvas.Printing
 -include Microsoft.Graphics.Canvas.Text
 -include Microsoft.Graphics.Canvas.UI
 -include Microsoft.Graphics.Canvas.UI.Composition
@@ -48,6 +49,7 @@
 -include Windows.Graphics.DirectX.Direct3D11
 -include Windows.Graphics.Effects
 -include Windows.Graphics.Imaging
+-include Windows.Graphics.Printing
 -include Windows.Media.Audio
 -include Windows.Media.Casting
 -include Windows.Media.Core
