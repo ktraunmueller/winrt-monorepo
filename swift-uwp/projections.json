@@ -18,6 +18,7 @@
     "Windows.ApplicationModel.DataTransfer",
     "Windows.ApplicationModel.DataTransfer.DragDrop",
     "Windows.ApplicationModel.Package",
+    "Windows.Data.Pdf",
     "Windows.Devices.Input",
     "Windows.Foundation.IMemoryBufferReference",
     "Windows.Foundation.IPropertyValue",
