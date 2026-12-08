@@ -23,9 +23,15 @@ extension Application {
             let xamlManager: WindowsXamlManager = try WindowsXamlManager.initializeForCurrentThread()
             application.dispatcherShutdownMode = .onLastWindowClose
 
-            return try withExtendedLifetime([xamlManager, dispatcherQueueController, application]) {
+            let exitCode = try withExtendedLifetime([xamlManager, dispatcherQueueController, application]) {
                 try runLoop(dispatcherQueueController.dispatcherQueue)
             }
+            // Like Application.start, tear down XAML and the dispatcher queue on this thread. Otherwise, their
+            // cleanup is left to DLL unload at process exit, which fails fast in CoreUIComponents.dll
+            // once the text input framework has created a CoreUI context on this thread.
+            try? xamlManager.close()
+            try? dispatcherQueueController.shutdownQueue()
+            return exitCode
         }
     }
 }
